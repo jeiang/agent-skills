@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Prototype
+
+- `prototype` opens the finished prototype in a terminal browser beside the conversation when pi's `browser` tool or the `terminal-browser` CLI is available, and falls back to giving the path or URL.
+
 ### Codebase audit
 
 - Replace the simplification and untangling skills with explicit-only codebase-audit, also informed by the pinned Pocock architecture audit. Rank by reduced change burden and defect risk relative to effort. End at a Markdown report without implementation, HTML, or browser tooling. Personal descriptions now total 2,925 characters.
