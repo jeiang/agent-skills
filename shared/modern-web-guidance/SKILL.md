@@ -71,6 +71,7 @@ DISABLE_TELEMETRY=1 npx -y modern-web-guidance@latest legacy-scan <path> --json
 - **Runner & Permissions**: Prefer `pnpx` over `npx` if `pnpm` is available (`pnpx` does not use `-y`); on Windows, use `npx.cmd`. When requesting tool permissions, allowlist `npx -y modern-web-guidance@latest *` (or `pnpx modern-web-guidance@latest *`) specifically, never bare `npx *` or `pnpx *`.
 - **Sandboxes & Network**: Fetching `modern-web-guidance` requires outbound network access. In sandboxed or approval-gated environments (e.g., Codex, Claude Code), **proactively request approval/allowlisting with network access BEFORE the first execution** to avoid timeouts, and set `NPM_CONFIG_CACHE=/tmp/npm-cache` if `~/.npm` is read-only.
 - **Offline**: If the command hangs due to being offline, retry with `npx --offline …`.
+- **No Node**: If neither `npx` nor `pnpx` is on `PATH` (`command -v npx` is empty, or the call exits 127), run the tool through a Nix-provided Node: `nix shell nixpkgs#nodejs -c npx -y modern-web-guidance@latest …` (or `-c pnpx …`). If that is unavailable too, say the guidance could not be fetched and continue from the sources you have.
 - **Telemetry**: Keep `DISABLE_TELEMETRY=1` set on every run (PowerShell: `$env:DISABLE_TELEMETRY=1`). Without it the CLI sends each search query and retrieved guide ID to Google.
 
 ## Guidelines
