@@ -63,8 +63,9 @@ omp task agents receive `RULES.md`, not `AGENTS.md`. Keep
 `instructions/common.md` owns shared behavior and communication.
 `profiles/<profile>/environment.md` supplies environment policy;
 `excluded-skills.txt` selects shared skills. Personal assumes macOS or Linux
-with Nix. Work forbids tool installation and personal policy. Cloud assumes
-a disposable Claude container with Nix and no host or cluster access.
+with Nix. Work forbids tool installation and personal policy, and edits files
+or commits only on an explicit request. Cloud assumes a disposable Claude
+container with Nix and no host or cluster access.
 `instructions/<harness>-<profile>.md` can replace rendered instructions.
 
 `scripts/render.py` renders instructions and shared agents into committed
