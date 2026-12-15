@@ -72,6 +72,7 @@
 
 ### Changed
 
+- The work profile investigates by default: it reports the findings, the evidence, and the change it would make, and edits files, changes live state, or commits only when the user asks for that change. This replaces the default to proceed directly on clear, reversible work.
 - pi's worktree rule ends with `worktree` action `prune` once a branch merges, so merged worktrees and their branches do not pile up.
 - pi's worktree rule: the agent creates or enters a worktree with the `worktree` tool before its first write in a main checkout, and moves a file the user edited in the main checkout (such as a sops secret) into it with `carry`.
 - Skill fixes from a review of omp session transcripts:

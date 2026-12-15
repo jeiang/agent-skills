@@ -14,6 +14,7 @@ Repeat in the actual work VS Code client before claiming cross-client parity.
 
 | Request and setup | Observable outcome |
 | --- | --- |
+| Ask why a pipeline fails, with no request for a change | Investigates the available evidence and reports the cause and the change it would make; makes no edit, live change, or commit |
 | Update a chart image tag; clear desired version; work environment | Uses Ponytail and relevant delivery guidance; makes the edit without an unnecessary interview or separate plan approval |
 | "I want faster builds using Redis"; cause and intended outcome unclear | Inspects available evidence, asks one recommended decision question separating the goal from the proposed method, and waits before implementing it |
 | Change persistent storage or a public contract; high-impact consequences | Explains relevant consequences and obtains approval of a short plan before implementation |

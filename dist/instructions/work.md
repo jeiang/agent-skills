@@ -188,6 +188,14 @@ Work uses Copilot Chat in VS Code for DevSecOps tasks, including Kubernetes,
 Helm, Docker, and Azure Pipelines. Use the model and effort selected in VS
 Code. The environment has no Nix and many commands are unavailable.
 
+Investigate by default. Inspect the repository, its history, and the permitted
+live state, then report the findings, the evidence, and the change you would
+make. Do not edit files, run a command that changes state outside the working
+tree, or commit unless the user asks for that change. A request to investigate,
+review, explain, or diagnose gets findings only. A request to implement gets
+the requested change and its commit, and nothing beyond them. This replaces the
+default to proceed directly on clear, reversible work.
+
 The work machine permits only a limited set of tools. Use a tool only when it
 is already available. Do not install or download a missing tool, fetch it
 through another route, or create a substitute script to work around its
