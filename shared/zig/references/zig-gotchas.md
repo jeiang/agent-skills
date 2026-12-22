@@ -669,7 +669,7 @@ project's test binary spent 323 of ~344 s of its compile in Sema on 22 such copi
 comptime tables from whole values (`@splat`, `++`, a `@bitCast` of a nested array) instead of
 a store loop, and when one compile is slow, time `-fno-emit-bin` first to split Sema from code
 generation, then look for `@setEvalBranchQuota` next to a comptime loop. The `**` replacement
-recipe in SKILL.md uses the fast form.
+recipe in changes-0.17-language.md uses the fast form.
 
 ### `std.HashMap` never rehashes away its tombstones
 
@@ -894,7 +894,7 @@ failed with `hash mismatch: manifest declares ... but the fetched package has ..
 `zig-pkg/<hash>/` kept the archive's top-level directory unstripped. Existing 0.16 checkouts
 with a filled `zig-pkg/` were unaffected, and copying the 0.16-unpacked package directory in
 fixed it. While both toolchains are in use, pass a separate `ZIG_GLOBAL_CACHE_DIR=... zig build` per
-toolchain (SKILL.md recommends the shared cache otherwise: that applies when only one toolchain
+toolchain (changes-0.17-build.md recommends the shared cache otherwise: that applies when only one toolchain
 fetches), or ask the user before changing their environment.
 
 ### Fixed in 0.17.0

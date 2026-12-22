@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Zig
+
+- Split `zig`: its 88,555-character `SKILL.md` was read whole by every run that wrote Zig. The change notes and the tooling section moved unchanged into `references/`, behind a table that says when to read each, which leaves 25,000 characters.
+
 ### Prototype
 
 - `prototype` opens the finished prototype in a terminal browser beside the conversation when pi's `browser` tool or the `terminal-browser` CLI is available, and falls back to giving the path or URL.
