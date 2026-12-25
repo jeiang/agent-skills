@@ -19,8 +19,9 @@ The flake lists exactly these packages for each supported system:
 `lib.entries.<harness>.<profile>` lists `instructions`, `skills`, and
 `agents`, plus `rules` for omp. `lib.entries.pi.personal` has only `skills`.
 Consumers can link individual entries so the client directories stay writable.
-The pi package includes shared `devshell-preflight`. The pi consumer skips
-that name and uses its harness-specific copy from pi-extensions.
+The pi package holds every shared skill outside the personal exclusions. Its
+consumer, cornn-flaek, links the ones that pi's own extensions, instructions,
+and skills do not replace.
 
 Set `inputs.agent-skills.inputs.nixpkgs.follows = "nixpkgs"` to share nixpkgs.
 Packages read committed `dist/`; render source changes before committing.
