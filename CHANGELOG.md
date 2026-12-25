@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Modern web guidance
+
+- `modern-web-guidance` runs its npm package at 1.0.5 instead of `latest`, and its text moves to the same release: a report credits the guides in one line instead of a section.
+
 ### Zig
 
 - Split `zig`: its 88,555-character `SKILL.md` was read whole by every run that wrote Zig. The change notes and the tooling section moved unchanged into `references/`, behind a table that says when to read each, which leaves 25,000 characters.
