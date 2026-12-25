@@ -15,9 +15,10 @@ jobs:
         with:
           name: devenv
       - name: Install devenv
-        run: nix run nixpkgs#devenv -- version
+        # From the locked nixpkgs: the newest one may not build devenv.
+        run: nix run --inputs-from . nixpkgs#devenv -- version
       - name: Run repository checks
         # enterTest runs `check`: shared skill and retained agent validation, the dist/
         # staleness check, installer tests (POSIX and PowerShell), and
         # formatting.
-        run: nix run nixpkgs#devenv -- test
+        run: nix run --inputs-from . nixpkgs#devenv -- test
