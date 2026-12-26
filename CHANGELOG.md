@@ -16,6 +16,7 @@
 
 ### Codebase audit
 
+- `codebase-audit` hands every ten candidates to a second read-only agent that tries to disprove them. Only what stands is ranked, and the report lists what was dropped and why.
 - Replace the simplification and untangling skills with explicit-only codebase-audit, also informed by the pinned Pocock architecture audit. Rank by reduced change burden and defect risk relative to effort. End at a Markdown report without implementation, HTML, or browser tooling. Personal descriptions now total 2,925 characters.
 
 ### Skill discovery
