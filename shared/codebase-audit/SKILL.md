@@ -12,9 +12,9 @@ inspect source and history, but do not edit repository files, run tests, install
 tools, commit, or push. Deliver the report in the reply unless the user requests
 a saved Markdown file. Use no HTML, browser, or CDN assets.
 
-Work as one agent by default. Use bounded read-only subagents only when the
-repository does not fit one context. Give each a distinct ownership scope and
-verify its findings yourself. Delegation does not reduce the coverage required.
+Review as one agent by default. Split the coverage among bounded read-only
+subagents only when the repository does not fit one context, each with a distinct
+ownership scope. Delegation does not reduce the coverage required.
 
 ## 1. Establish coverage
 
@@ -60,11 +60,33 @@ necessary special cases and explain why they remain. Reject cosmetic uniformity,
 hypothetical extensibility, line-count wins alone, and abstractions that merely
 move branching. Tests and comments are evidence, not automatic cleanup targets.
 
-## 3. Verify and rank
+## 3. Cross-check
 
-Check each candidate against current source, callers, tests, and ADRs. Deduplicate
-cross-subsystem findings under one owner. Record explicit skips when no material
-improvement survives scrutiny. Do not fill a quota.
+Deduplicate candidates under one owner and number them. Give each batch of up to
+ten to a fresh read-only subagent, meant for judgment rather than fast search, to
+disprove.
+
+Brief it with the repository path, the read-only limits above, and each
+candidate's location, claimed friction, and proposed change, but none of your
+reasoning, confidence, or order. Have it read current source, every caller,
+tests, ADRs, and history for a fact that defeats the candidate:
+
+- the code does not do what the candidate says;
+- a caller, test, or invariant needs what the change removes;
+- the change only moves complexity, or makes no typical change easier;
+- an ADR, comment, or commit gives a reason that still holds.
+
+It answers each number with `stands`, `refuted`, or `unclear`, and the file and
+line that decides. Read that line yourself before you drop a `refuted` candidate.
+Settle each `unclear` or report it as an evidence gap.
+
+Go on when every candidate has a verdict. Without subagents, make this pass
+yourself after the last subsystem and say so in the report.
+
+## 4. Rank
+
+Rank only what stands. Record explicit skips where nothing does. Do not fill a
+quota.
 
 Use one ranking across all three lenses: **expected reduction in change burden
 and defect risk per unit of implementation cost**. Explain the comparison in
@@ -81,7 +103,7 @@ Rank high-confidence, frequently exercised improvements ahead of speculative
 redesigns. Break ties with lower migration risk and smaller implementation scope.
 Show dependencies even when they prevent the highest-impact item going first.
 
-## 4. Report and stop
+## 5. Report and stop
 
 Return a ranked Markdown report containing:
 
@@ -93,6 +115,7 @@ Return a ranked Markdown report containing:
    retained special cases, risks, confidence, prerequisites, and required
    validation. Distinguish existing checks from suggested checks not run.
 4. The best first item and why it wins under the shared ranking.
+5. Dropped candidates and overruled refutations, each with the deciding fact.
 
 Before reporting, check coverage, duplicates, materiality, and dependency order
 against the inventory. Stop at the report. Do not start an interview, update the

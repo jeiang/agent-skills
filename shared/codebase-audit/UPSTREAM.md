@@ -19,12 +19,20 @@ This local synthesis combines three audit approaches. It is not an upstream copy
   MIT, copyright 2026 Matt Pocock. See `LICENSE`.
   This source was fetched at the pinned revision; it was not previously vendored.
 
+- Cross-check: cloudflare/security-audit-skill, the second check of a unit
+  review, revision `ff8913ca900023b4b50b7d0db54fb9c321d7d29f`.
+  https://github.com/cloudflare/security-audit-skill/tree/ff8913ca900023b4b50b7d0db54fb9c321d7d29f/skills/security-audit/unit-review
+  MIT. Only the idea is used: one checker for every ten findings, which tries to
+  refute them.
+
 ## Local design
 
 - Rank all three lenses by expected reduction in change burden and defect risk
   relative to effort, with evidence, maintenance relevance, and migration risk.
-- Keep whole-scope coverage and explicit skips. Work inline unless repository
+- Keep whole-scope coverage and explicit skips. Review inline unless repository
   size requires bounded read-only subagents.
+- Let another agent judge every candidate before the ranking, and list what it
+  defeated, so that the reader can check the checker.
 - End at a ranked Markdown report. Remove implementation loops, interviews,
   glossary updates, HTML reports, browser opening, and CDN dependencies.
 - Explicit-only invocation. The body stays below 900 words.
