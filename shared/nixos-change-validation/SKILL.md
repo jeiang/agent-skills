@@ -35,7 +35,7 @@ If the Nix daemon, remote builder, required system, cache, or secret is unavaila
 
 ## Activate safely
 
-Do not activate or deploy unless the user asked for it in this conversation; when they did, do not ask again for the same host and scope. Before advising a reboot or `boot`-then-reboot on a host, check project memory and docs for known boot problems on that host and state them.
+Deploy only when the user asked for it in this conversation. When they did, deploy now with the repository's command and do not ask again for the same host and scope; automatic updaters are for automatic updates. Before advising a reboot or `boot`-then-reboot on a host, check project memory and docs for known boot problems on that host and state them.
 
 Removing a service that owns an impermanence bind mount or a container storage mount can make `switch` fail while stopping that mount unit. Retrying the same deploy does not change the outcome; stop the owning units first or activate with `boot` and a reboot, and say which.
 
