@@ -1,6 +1,6 @@
 ---
 name: zig
-description: "Zig 0.17.x patterns checked against the standard library. Use for Zig code, build.zig, build.zig.zon, or comptime programming."
+description: "Zig 0.17.x patterns checked against the standard library. Use for Zig code, build.zig, build.zig.zon, or comptime. For Zig 0.16 projects use zig-016."
 license: MIT
 metadata:
   version: "0.17.1"
@@ -16,7 +16,7 @@ metadata:
 
 Zig evolves rapidly. Training data contains outdated patterns that cause compilation errors. This skill documents breaking changes and correct modern patterns.
 
-**Version coverage:** 0.17.1 (current; 0.17.0 differences are marked "0.17.0 only") with migration notes from 0.16, 0.15.x and 0.14.x.
+**Version coverage:** 0.17.1 (current; 0.17.0 differences are marked "0.17.0 only") with migration notes from 0.16, 0.15.x and 0.14.x. For a Zig 0.16 project, load `zig-016` instead; with no version specified, use this latest stable skill.
 
 ## Design Principles
 
